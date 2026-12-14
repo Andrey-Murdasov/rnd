@@ -1,1 +1,518 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Андрей Мурдасов — Инженерный R&amp;D, ETL и аналитика данных</title>
+  <meta name="description" content="Системный анализ, ETL-пайплайны (Python, PostgreSQL) и предиктивная аналитика для энергетики, строительства и промышленности. 15+ лет в реальном секторе." />
+  <meta property="og:title" content="Андрей Мурдасов — Engineering R&D & Data Analytics" />
+  <meta property="og:description" content="Превращаю хаос инженерных данных, смет и телеметрии в работающие алгоритмы и базы данных." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://murdasov-engineer.ru" />
+  <style>
+    :root {
+      --bg: #090d14;
+      --bg-alt: #0f1520;
+      --card: #131b29;
+      --card-hover: #182234;
+      --border: #233047;
+      --text: #e8eef7;
+      --muted: #8e9eb8;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.14);
+      --green: #10b981;
+      --green-dim: rgba(16, 185, 129, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Навигация */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 13, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand { display: flex; flex-direction: column; }
+    .brand-name { font-weight: 700; font-size: 1rem; letter-spacing: 0.02em; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); font-family: var(--mono); }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.88rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-ext { color: var(--accent); font-family: var(--mono); font-size: 0.82rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06101c;
+    }
+    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); background: var(--card-hover); }
+
+    /* Первый экран */
+    .hero {
+      padding: 76px 0 64px;
+      background: radial-gradient(circle at 75% 15%, rgba(56, 189, 248, 0.09), transparent 55%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      max-width: 880px;
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--muted);
+      max-width: 780px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-val { font-size: 1.5rem; font-weight: 800; color: var(--text); font-family: var(--mono); }
+    .metric-label { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+
+    /* Секции и карточки */
+    section { padding: 68px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 36px; }
+    .sec-tag { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+    .sec-title { font-size: 1.65rem; font-weight: 700; margin-top: 6px; letter-spacing: -0.015em; }
+    .sec-desc { color: var(--muted); max-width: 720px; margin-top: 8px; font-size: 0.95rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: #374b6e; transform: translateY(-2px); }
+
+    .card-num { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); margin-bottom: 10px; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 12px; line-height: 1.35; }
+    .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+    .card strong { color: var(--text); font-weight: 600; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--mono);
+      font-size: 0.84rem;
+    }
+    .price-val { color: var(--green); font-weight: 700; }
+
+    .perimeter-box {
+      margin-top: 28px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px 24px;
+      font-size: 0.9rem;
+    }
+    .perimeter-box h4 { margin-bottom: 10px; font-size: 0.98rem; }
+    .perimeter-box ul { padding-left: 18px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+
+    footer { padding: 48px 0; background: var(--bg-alt); }
+    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 860px) {
+      .grid-3, .grid-2, .metrics { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-name">ANDREY MURDASOV</span>
+        <span class="brand-sub">Engineering R&amp;D • ETL • Data Analytics</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#domains">Направления</a>
+        <a href="#cases">Кейсы и код</a>
+        <a href="#services">Форматы и цены</a>
+        <a href="https://andrey-murdasov.github.io/research/" target="_blank" class="nav-ext">DOI / Research ↗</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary">Обсудить задачу</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="kicker">PYTHON • POSTGRESQL • ETL • INDUSTRIAL R&amp;D</span>
+        <h1>Превращаю хаос инженерных данных, смет и телеметрии в работающие алгоритмы и базы данных</h1>
+        <p class="hero-lead">
+          15+ лет в реальном секторе (энергетика 0,4–10 кВ, проектирование ЭОМ, комплектация и СМР) в связке со стеком анализа данных. Проектирую ETL-пайплайны, валидаторы спецификаций и математические модели деградации активов — без потери смысла при переводе с языка инженеров на язык кода.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Обсудить техническую задачу</a>
+          <a href="https://github.com" target="_blank" class="btn btn-outline">Код на GitHub ↗</a>
+          <a href="https://murdasov-engineer.ru" target="_blank" class="btn btn-outline">Инженерное бюро (ЭОМ / СМР) ↗</a>
+        </div>
+        <div class="metrics">
+          <div>
+            <div class="metric-val">15+ лет</div>
+            <div class="metric-label">полевого опыта в энергетике, СМР и поставках</div>
+          </div>
+          <div>
+            <div class="metric-val">10 500+</div>
+            <div class="metric-label">объектов обработано в аналитических моделях</div>
+          </div>
+          <div>
+            <div class="metric-val">6 DOI</div>
+            <div class="metric-label">воспроизводимых R&amp;D-исследований и классификаторов</div>
+          </div>
+        </div>
+      </div>
+    </section>
+        <section id="domains">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">01 // Фокус и компетенции</div>
+          <h2 class="sec-title">Какие задачи бизнеса и инженерии я решаю</h2>
+          <p class="sec-desc">
+            Закрываю разрыв между предметной физикой объекта и разработкой: вам не нужно объяснять программистам, чем УЗО отличается от дифавтомата или как устроена сметная спецификация.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="card-num">MODULE 01 // ETL &amp; CAD DATA</div>
+              <h3>Автоматизация проектирования, смет и комплектации</h3>
+              <p><strong>Проблема:</strong> инженеры и снабженцы тратят недели на ручную сверку спецификаций (Excel/CAD), поиск аналогов и проверку расчётов по ПУЭ/ГОСТ.</p>
+              <p><strong>Решение:</strong> проектирую парсеры и ETL-конвейеры, которые очищают номенклатуру, сводят прайсы поставщиков в БД и валидируют нагрузки.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">DXF / Excel</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-num">MODULE 02 // TELEMETRY &amp; ANOMALIES</div>
+              <h3>Мониторинг объектов и поиск скрытых аномалий</h3>
+              <p><strong>Проблема:</strong> счётчики, инверторы и накопители (LiFePO4) генерируют массивы сырых логов, но деградация узлов видна только в момент аварии.</p>
+              <p><strong>Решение:</strong> строю контуры сбора временных рядов, очистку данных и модели выявления отклонений (Z-оценки, пороги износа) с выводом на дашборд.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Time Series</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">Plotly</span>
+              <span class="tag">Z-Score</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-num">MODULE 03 // APPLIED R&amp;D</div>
+              <h3>Системный аудит данных и прототипирование ядра</h3>
+              <p><strong>Проблема:</strong> прежде чем вкладывать бюджет в большой продакшен, нужно проверить гипотезу на реальных зашумлённых данных.</p>
+              <p><strong>Решение:</strong> формализую предметную задачу в математическую модель, проектирую схему БД и собираю воспроизводимый MVP на Python.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">SciPy / NumPy</span>
+              <span class="tag">SQL Architecture</span>
+              <span class="tag">MVP Core</span>
+              <span class="tag">DOI</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" style="background: var(--bg-alt);">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">02 // Артефакты и живой код</div>
+          <h2 class="sec-title">Прикладные прототипы и исследовательское ядро</h2>
+          <p class="sec-desc">
+            Не абстрактные обещания, а работающие инструменты с открытой логикой, математикой и воспроизводимыми результатами.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <div class="card-num">CASE 01 // ASSET MONITORING</div>
+              <h3>Дашборд мониторинга состояния распределённых объектов</h3>
+              <p><strong>Задача:</strong> обеспечить прозрачный контроль технических параметров оборудования и оперативно подсвечивать критические отклонения до аварии.</p>
+              <p><strong>Реализация:</strong> интерактивный аналитический веб-интерфейс с детализацией по узлам, отслеживанием динамики параметров и визуальной индикацией зон риска.</p>
+            </div>
+            <div>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Streamlit</span>
+                <span class="tag">Plotly</span>
+                <span class="tag">Pandas</span>
+              </div>
+              <div class="price-row">
+                <span>Статус: Рабочий прототип</span>
+                <a href="#contact" style="color: var(--accent);">Запросить демо →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-num">CASE 02 // ETL &amp; ANOMALY DETECTION</div>
+              <h3>ETL-конвейер сбора данных и детекции аномалий (Z-Score)</h3>
+              <p><strong>Задача:</strong> автоматизировать получение внешних временных рядов, очистить выбросы и математически выделить статистически значимые аномалии.</p>
+              <p><strong>Реализация:</strong> полный цикл: опрос REST API → нормализация и загрузка в PostgreSQL → SQL-агрегация и расчёт Z-оценок → визуализация отклонений.</p>
+            </div>
+            <div>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">REST API</span>
+                <span class="tag">SQL</span>
+              </div>
+              <div class="price-row">
+                <span>Open Source на GitHub</span>
+                <a href="https://github.com" target="_blank" style="color: var(--accent);">Смотреть код ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-num">CASE 03 // DEGRADATION SIMULATOR</div>
+              <h3>Симулятор сценариев деградации промышленных активов</h3>
+              <p><strong>Задача:</strong> отладить алгоритмы предсказания отказов оборудования в условиях дефицита исторических логов по реальным авариям.</p>
+              <p><strong>Реализация:</strong> генератор синтетических временных рядов, моделирующий линейный, экспоненциальный и скачкообразный износ узлов для стресс-тестирования аналитики.</p>
+            </div>
+            <div>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">NumPy</span>
+                <span class="tag">Synthetic Data</span>
+                <span class="tag">Predictive Maintenance</span>
+              </div>
+              <div class="price-row">
+                <span>R&amp;D модуль</span>
+                <a href="#contact" style="color: var(--accent);">Обсудить внедрение →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-num">CASE 04 // SCIENTIFIC R&amp;D (ZENODO DOI)</div>
+              <h3>Математический классификатор ISSP и серия из 6 исследований</h3>
+              <p><strong>Задача:</strong> выявить скрытые структурные состояния и аномалии в массиве из 10 500+ объектов (базы SDSS / MaNGA) без «чёрных ящиков» нейросетей.</p>
+              <p><strong>Реализация:</strong> формализован диагностический критерий и выпущен воспроизводимый Python-инструмент. Подтверждает дисциплину работы с гипотезами и большими данными.</p>
+            </div>
+            <div>
+              <div class="tags">
+                <span class="tag">SciPy</span>
+                <span class="tag">10 532 объекта</span>
+                <span class="tag">6 Zenodo DOI</span>
+                <span class="tag">Reproducible Code</span>
+              </div>
+              <div class="price-row">
+                <span>ORCID: 0009-0002-0009-2411</span>
+                <a href="https://andrey-murdasov.github.io/research/" target="_blank" style="color: var(--accent);">Портфолио R&amp;D ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="services">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">03 // Форматы и инвестиции</div>
+          <h2 class="sec-title">Услуги, форматы работы и ориентиры бюджета</h2>
+          <p class="sec-desc">
+            Работаю по фиксированному ТЗ короткими итерациями. Вы платите за готовый рабочий инструмент, точную математику или сэкономленные часы вашего инженерного отдела.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <div class="card-num">FORMAT 01 // ПРЕДПРОЕКТНЫЙ ЭТАП</div>
+              <h3>Аудит данных и проектирование архитектуры</h3>
+              <p>Разбор неструктурированных массивов (Excel-сметы, выгрузки из CAD, логи оборудования), проектирование схемы БД (PostgreSQL), формализация логики и ТЗ для разработки.</p>
+              <p><strong>Результат:</strong> архитектура пайплайна, структура БД и рабочий прототип на контрольной выборке.</p>
+            </div>
+            <div class="price-row">
+              <span>Срок: 3–5 рабочих дней</span>
+              <span class="price-val">от 30 000 ₽</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-num">FORMAT 02 // ETL И ИНСТРУМЕНТЫ</div>
+              <h3>Автоматизация расчётов, смет и снабжения</h3>
+              <p>Парсеры спецификаций и прайсов поставщиков, валидация проектов (проверка по ПУЭ/ГОСТ, поиск аналогов, сверка объёмов), интеграция с БД и Telegram-ботами.</p>
+              <p><strong>Результат:</strong> автономный Python-скрипт или локальный веб-инструмент, ускоряющий работу в 3–5 раз.</p>
+            </div>
+            <div class="price-row">
+              <span>Срок: 1–2 недели</span>
+              <span class="price-val">от 70 000 ₽</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-num">FORMAT 03 // R&amp;D ПРОТОТИПЫ</div>
+              <h3>Аналитика телеметрии и поиск аномалий</h3>
+              <p>Сбор и очистка временных рядов (показания счётчиков, инверторов, АКБ), выявление скрытой деградации узлов (Z-оценки, статистика) и интерактивные дашборды (Streamlit).</p>
+              <p><strong>Результат:</strong> готовый аналитический контур и математическое ядро для раннего предупреждения сбоев.</p>
+            </div>
+            <div class="price-row">
+              <span>Срок: 2–4 недели</span>
+              <span class="price-val">от 130 000 ₽</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-num">FORMAT 04 // ДОМЕННЫЙ ЭКСПЕРТ</div>
+              <h3>Отраслевой консалтинг и R&amp;D для IT-команд</h3>
+              <p>Участие в разработке софта для строительства, энергетики и промышленности в роли системного аналитика. Перевод отраслевой специфики на язык SQL, Python и ТЗ.</p>
+              <p><strong>Формат:</strong> пакетные консультации, проектирование расчётных модулей и ревью предметной логики.</p>
+            </div>
+            <div class="price-row">
+              <span>Пакеты от 5 часов</span>
+              <span class="price-val">3 500 ₽ / час</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="perimeter-box">
+          <h4>Принципы работы и зона ответственности</h4>
+          <ul>
+            <li><strong>Фокус на ядре и логике:</strong> я отвечаю за архитектуру данных, точность инженерных расчётов, ETL-конвейеры и Read-only аналитику. Если решение встраивается в высоконагруженный публичный сервис компании, я передаю вашей команде чистый, документированный Python-код для интеграции в ваш контур безопасности.</li>
+            <li><strong>Прозрачные этапы:</strong> работа ведётся по согласованному ТЗ итерациями по 1–2 недели с предоплатой 50% за этап.</li>
+            <li><strong>Воспроизводимость:</strong> каждый алгоритм, модель или скрипт передаётся с понятной документацией и исходным кодом без «чёрных ящиков».</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-name" style="font-size: 1.15rem; margin-bottom: 6px;">Обсудить техническую задачу или R&amp;D-проект</div>
+        <p style="color: var(--muted); font-size: 0.9rem; max-width: 540px;">
+          Пришлите краткое описание данных или задачи — оценю применимость автоматизации и предложу архитектуру решения без лишней воды.
+        </p>
+        <p style="color: var(--muted); font-size: 0.78rem; margin-top: 16px; font-family: var(--mono);">
+          © 2026 Андрей Мурдасов • rnd.murdasov-engineer.ru
+        </p>
+      </div>
+
+      <div class="contact-links">
+        <a href="https://t.me" target="_blank" class="btn btn-primary">Telegram (@murdasov_bot)</a>
+        <a href="mailto:matematikaokai@gmail.com" class="btn btn-outline">matematikaokai@gmail.com</a>
+        <a href="https://github.com" target="_blank" class="btn btn-outline">GitHub</a>
+        <a href="https://murdasov-engineer.ru" target="_blank" class="btn btn-outline">Инженерное бюро (ЭОМ/СМР) ↗</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
+

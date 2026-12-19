@@ -229,6 +229,47 @@
       .grid-3, .grid-2, .metrics { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
+
+        /* Сетка первого экрана с аватаром */
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 36px;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-avatar-wrap {
+      flex-shrink: 0;
+    }
+
+    .hero-avatar {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 2px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      .hero-top {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      .hero-avatar {
+        width: 140px;
+        height: 140px;
+        border-radius: 16px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -250,19 +291,27 @@
   </header>
 
   <main>
-    <section class="hero">
+        <section class="hero">
       <div class="container">
-        <span class="kicker">АВТОМАТИЗАЦИЯ ЭОМ И СМР • СМЕТЫ И СПЕЦИФИКАЦИИ • PYTHON / SQL</span>
-        <h1>Перевожу инженерные данные, сметы и телеметрию в рабочие базы данных и алгоритмы</h1>
-        <p class="hero-lead">
-          Действующий инженер-проектировщик ЭОМ и руководитель СМР (опыт 15+ лет). Автоматизирую сборку спецификаций, сверку прайсов и аналитику оборудования на Python и SQL. Вам не нужно переводить ТЗ с инженерного на «программистский» — я сам много лет в строительстве и ремонте, поэтому с ходу понимаю логику снабжения и требования ПУЭ, ГОСТ и СП.
+        <div class="hero-top">
+          <div class="hero-content">
+            <span class="kicker">АВТОМАТИЗАЦИЯ ЭОМ И СМР • СМЕТЫ И СПЕЦИФИКАЦИИ • PYTHON / SQL</span>
+            <h1>Перевожу инженерные данные, сметы и телеметрию в рабочие базы данных и алгоритмы</h1>
+            <p class="hero-lead">
+              Действующий инженер-проектировщик ЭОМ и руководитель СМР (опыт 15+ лет). Автоматизирую сборку спецификаций, сверку прайсов и аналитику оборудования на Python и SQL. Вам не нужно переводить ТЗ с инженерного на «программистский» — я сам много лет в строительстве и ремонте, поэтому с ходу понимаю логику снабжения и требования ПУЭ, ГОСТ и СП.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">Обсудить техническую задачу</a>
+              <a href="https://github.com/Andrey-Murdasov" target="_blank" class="btn btn-outline">Код на GitHub ↗</a>
+              <a href="https://murdasov-engineer.ru" target="_blank" class="btn btn-outline">Инженерное бюро (ЭОМ / СМР) ↗</a>
+            </div>
+          </div>
 
-        </p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">Обсудить техническую задачу</a>
-          <a href="https://github.com/Andrey-Murdasov" target="_blank" class="btn btn-outline">Код на GitHub ↗</a>
-          <a href="https://murdasov-engineer.ru" target="_blank" class="btn btn-outline">Инженерное бюро (ЭОМ / СМР) ↗</a>
+          <div class="hero-avatar-wrap">
+            <img src="img/avatar.png" alt="Андрей Мурдасов — инженер ЭОМ и разработчик на Python/SQL" class="hero-avatar" />
+          </div>
         </div>
+
         <div class="metrics">
           <div>
             <div class="metric-val">15+ лет</div>
